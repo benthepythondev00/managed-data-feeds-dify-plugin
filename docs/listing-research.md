@@ -47,4 +47,4 @@ Source: Dify Marketplace search API `POST https://marketplace.dify.ai/api/v1/plu
 - How do I check new, price-changed, and removed listings for one monitor?: answered by the README Tools table and `get_monitor_changes` description, which name the `new`, `price_changed` (`old_price` and `new_price`), and `removed` arrays.
 
 ## Rank after live
-(submitted 2026-12-19: Dify Marketplace PR https://github.com/langgenius/dify-plugins/pull/__PR_NUMBER__; day 7 and day 30 rank reads are appended here by the engine after the public listing is live)
+(submitted 2026-12-19: Dify Marketplace PR https://github.com/langgenius/dify-plugins/pull/4372 is open; public detail API https://marketplace.dify.ai/api/v1/plugins/listingrail/managed_data_feeds returned plugin not found on 2026-12-19, so the listing is not live yet. Day 7 and day 30 rank reads are appended here by the engine after the public listing is live)

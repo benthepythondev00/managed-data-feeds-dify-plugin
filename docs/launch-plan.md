@@ -26,5 +26,5 @@ Date: 2026-12-19
 - Free key signups from the Dify listing: at least 1 by day 30, tracked through Listingrail signup attribution.
 
 ## Directory receipt
-- Dify Marketplace submission PR: https://github.com/langgenius/dify-plugins/pull/__PR_NUMBER__
+- Dify Marketplace submission PR: https://github.com/langgenius/dify-plugins/pull/4372
 - Public plugin page after merge: https://marketplace.dify.ai/plugin/listingrail/managed_data_feeds (returned HTTP 404 before submission; verify HTTP 200 and tool list before claiming live)
