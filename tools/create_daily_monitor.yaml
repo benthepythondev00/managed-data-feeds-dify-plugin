@@ -1,0 +1,198 @@
+identity:
+  name: create_daily_monitor
+  author: listingrail
+  label:
+    en_US: Create Daily Property Monitor
+  description:
+    en_US: Create a recurring daily 06:20 UTC property listing monitor that detects new, price-changed, and removed listings.
+description:
+  human:
+    en_US: Create a daily property listing monitor on any of the 24 supported portals. The monitor runs at 06:20 UTC and diffs new listings, price changes, and removals. Optionally send the JSON diff to a public webhook URL. Requires a Listingrail API key (free key includes 1 monitor and 250 listings per month).
+  llm: "Create a live daily monitor that runs at 06:20 UTC, compares a portal search against the previous snapshot, and returns new listings, price_changed rows with old_price and new_price, and 2-check confirmed removed listings. Requires a Listingrail API key; get a free key (250 listings/mo and 1 daily monitor, no card) at https://listingrail.com/mcp/feeds/#key. Use list_feed_sources first for valid source keys and location formats. Optionally pass a public https webhook_url to receive the daily JSON diff, and an email to store with the monitor."
+parameters:
+  - name: source
+    type: select
+    required: true
+    options:
+      - value: zillow
+        label:
+          en_US: Zillow (US, sale)
+      - value: realtor
+        label:
+          en_US: Realtor.com (US, sale and rent)
+      - value: zillow-rentals
+        label:
+          en_US: Zillow Rentals (US, rent)
+      - value: redfin
+        label:
+          en_US: Redfin (US, sale)
+      - value: redfin-rentals
+        label:
+          en_US: Redfin Rentals (US, rent)
+      - value: zumper
+        label:
+          en_US: Zumper (US, rent)
+      - value: padmapper
+        label:
+          en_US: PadMapper (US and CA, rent)
+      - value: apartments-com
+        label:
+          en_US: Apartments.com (US, rent)
+      - value: craigslist
+        label:
+          en_US: Craigslist (US, rent and sale)
+      - value: rightmove
+        label:
+          en_US: Rightmove (GB, sale and rent)
+      - value: zoopla
+        label:
+          en_US: Zoopla (GB, sale and rent)
+      - value: idealista
+        label:
+          en_US: Idealista (ES, IT, PT, sale and rent)
+      - value: immobiliare
+        label:
+          en_US: Immobiliare.it (IT, sale and rent)
+      - value: immobilienscout24
+        label:
+          en_US: ImmoScout24 (DE, rent and sale)
+      - value: kleinanzeigen
+        label:
+          en_US: Kleinanzeigen (DE, rent and sale)
+      - value: fotocasa
+        label:
+          en_US: Fotocasa (ES, sale and rent)
+      - value: funda
+        label:
+          en_US: Funda (NL, sale and rent)
+      - value: leboncoin
+        label:
+          en_US: Leboncoin (FR, sale and rent)
+      - value: daft
+        label:
+          en_US: Daft.ie (IE, rent and sale)
+      - value: otodom
+        label:
+          en_US: Otodom (PL, rent and sale)
+      - value: imovirtual
+        label:
+          en_US: Imovirtual (PT, sale and rent)
+      - value: hemnet
+        label:
+          en_US: Hemnet (SE, sale)
+      - value: bayut
+        label:
+          en_US: Bayut (AE, rent and sale)
+      - value: propertyfinder
+        label:
+          en_US: Property Finder (AE, sale and rent)
+    label:
+      en_US: Portal source
+    human_description:
+      en_US: Portal source key from list_feed_sources, such as rightmove, zillow, idealista, or bayut.
+    llm_description: Portal source key from list_feed_sources, such as rightmove, zillow, zillow-rentals, realtor, redfin, idealista, immobilienscout24, funda, daft, or bayut.
+    form: llm
+  - name: location
+    type: string
+    required: true
+    label:
+      en_US: Location
+    human_description:
+      en_US: City, postcode, district, or portal search URL in the format list_feed_sources shows for this portal, such as Manchester, Austin, TX, or sfbay.
+    llm_description: City, postcode, district, or portal search URL using the location format returned by list_feed_sources for the chosen source, such as Manchester for rightmove or Austin, TX for zillow.
+    placeholder:
+      en_US: Manchester
+    form: llm
+  - name: type
+    type: select
+    required: false
+    default: all
+    options:
+      - value: all
+        label:
+          en_US: Rent or sale
+      - value: sale
+        label:
+          en_US: For sale
+      - value: rent
+        label:
+          en_US: To rent
+    label:
+      en_US: Listing type
+    human_description:
+      en_US: Filter to sale or rent listings. Choose all when the portal or source covers one type.
+    llm_description: Listing type filter, one of all, sale, or rent. Use all when no type filter is needed.
+    form: llm
+  - name: min_price
+    type: number
+    required: false
+    default: 0
+    min: 0
+    label:
+      en_US: Minimum price
+    human_description:
+      en_US: Minimum asking price in the portal's local currency. Use 0 for no minimum.
+    llm_description: Optional minimum asking price filter in the portal's local currency. Use 0 or omit for no minimum.
+    form: llm
+  - name: max_price
+    type: number
+    required: false
+    default: 0
+    min: 0
+    label:
+      en_US: Maximum price
+    human_description:
+      en_US: Maximum asking price in the portal's local currency. Use 0 for no maximum.
+    llm_description: Optional maximum asking price filter in the portal's local currency. Use 0 or omit for no maximum.
+    form: llm
+  - name: min_beds
+    type: number
+    required: false
+    default: 0
+    min: 0
+    max: 100
+    label:
+      en_US: Minimum bedrooms
+    human_description:
+      en_US: Minimum number of bedrooms. Use 0 for no bedroom filter.
+    llm_description: Optional minimum bedroom count filter. Use 0 or omit for no minimum.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 50
+    min: 1
+    max: 500
+    label:
+      en_US: Listings checked per run
+    human_description:
+      en_US: Listings checked on each daily run, from 1 to 500. Each check reads listings against your plan credits unless you are on the Feed plan.
+    llm_description: Number of listings checked per daily run, from 1 to 500. Larger limits check more of the portal search each day.
+    form: llm
+  - name: webhook_url
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Webhook URL
+    human_description:
+      en_US: Optional public https URL that receives the daily JSON diff payload. Leave blank if you only read changes with get_monitor_changes.
+    llm_description: Optional public https URL that receives the daily JSON diff POST with new, price_changed, and removed arrays. Leave empty to read changes with get_monitor_changes instead.
+    placeholder:
+      en_US: https://example.com/hooks/listingrail
+    form: llm
+  - name: email
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Contact email
+    human_description:
+      en_US: Optional email address stored with the monitor on your Listingrail account.
+    llm_description: Optional email address stored with the monitor on the Listingrail account. Only include an address the user provided.
+    placeholder:
+      en_US: you@example.com
+    form: llm
+extra:
+  python:
+    source: tools/create_daily_monitor.py

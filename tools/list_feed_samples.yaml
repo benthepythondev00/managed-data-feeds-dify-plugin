@@ -1,0 +1,15 @@
+identity:
+  name: list_feed_samples
+  author: listingrail
+  label:
+    en_US: List Free Feed Samples
+  description:
+    en_US: List all 12 free 25-row property listing feed samples, 23 schema columns, delivery channels, and plan pricing.
+description:
+  human:
+    en_US: List Listingrail's 12 free 25-row property listing feed samples from 22 portals in 13 countries, with 23 normalized schema columns, direct CSV and JSON URLs, delivery channels, and current plan prices.
+  llm: "Free, no API key needed. List Listingrail's 12 free 25-row property listing feed samples (Zumper, Zillow Rentals, Craigslist, Redfin, Realtor.com, Apartments.com, Rightmove, Zoopla, Idealista, Funda, Leboncoin, Immobiliare.it) with capture dates, the 23 normalized schema columns, direct CSV and JSON sample URLs, delivery channels, and plan pricing. Use this first to choose a sample source for get_feed_sample."
+parameters: []
+extra:
+  python:
+    source: tools/list_feed_samples.py

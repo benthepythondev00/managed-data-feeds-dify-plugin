@@ -1,0 +1,15 @@
+identity:
+  name: list_monitors
+  author: listingrail
+  label:
+    en_US: List Daily Monitors
+  description:
+    en_US: List the daily property monitors on your Listingrail account, plan monitor slots used, last check times, and latest change counts.
+description:
+  human:
+    en_US: List the daily property monitors on the connected Listingrail account, your plan monitor slot limit, last check timestamps, and latest new, price_changed, and removed counts. Requires a Listingrail API key.
+  llm: "List every daily 06:20 UTC property monitor on the Listingrail account connected through the API key, including monitor id, source portal, location, filters, last_checked_at, plan monitor slot limit, and latest change summaries. Requires an API key; without one the tool returns a clear 401 message pointing to https://listingrail.com/mcp/feeds/#key."
+parameters: []
+extra:
+  python:
+    source: tools/list_monitors.py

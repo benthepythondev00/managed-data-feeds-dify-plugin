@@ -1,0 +1,38 @@
+version: 0.1.0
+type: plugin
+author: listingrail
+contact: support@listingrail.com
+name: managed_data_feeds
+label:
+  en_US: Managed B2B Data Feeds
+description:
+  en_US: "Inspect 12 free 23-column property listing samples from 22 portals in 13 countries, read daily 06:20 UTC new, price-changed and removed listing diffs, and create or inspect recurring daily property monitors."
+icon: icon.svg
+tags:
+  - business
+  - search
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/managed_data_feeds.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: "1.11.0"
+created_at: 2026-12-19T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/benthepythondev00/managed-data-feeds-dify-plugin
+verified: false
+network:
+  domains:
+    - listingrail.com

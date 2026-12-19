@@ -1,0 +1,15 @@
+identity:
+  name: list_feed_sources
+  author: listingrail
+  label:
+    en_US: List Supported Property Portals
+  description:
+    en_US: List all 24 property portal sources across 13 countries that can power daily monitors and data feeds.
+description:
+  human:
+    en_US: List all 24 live property portal sources across 13 countries that can power daily monitors, webhooks, CSV and JSON feeds, and managed deliveries, with country, listing type, filter support, and location format.
+  llm: "Free, no API key needed. List all 24 live property portal sources across 13 countries (US, CA, GB, DE, ES, IT, PT, FR, NL, IE, PL, SE, AE) that can power daily monitors, webhooks, CSV and JSON feeds, and managed warehouse deliveries. Each source includes supported countries, rent/sale types, supported filters, and the exact location format to pass to create_daily_monitor."
+parameters: []
+extra:
+  python:
+    source: tools/list_feed_sources.py

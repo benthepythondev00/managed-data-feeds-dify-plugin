@@ -1,0 +1,39 @@
+identity:
+  name: get_change_feed_sample
+  author: listingrail
+  label:
+    en_US: Get Daily Change Diff Sample
+  description:
+    en_US: "Return real daily 06:20 UTC listing diff rows: new listings, price changes with old and new price, and removals."
+description:
+  human:
+    en_US: Return real daily change-detection diff rows from Listingrail's 06:20 UTC monitor runs, including new listings, price_changed rows with old_price and new_price, and removed listings.
+  llm: "Free, no API key needed. Return real daily change-detection diff rows from Listingrail's 06:20 UTC monitor runs so you can inspect the exact webhook and CSV diff schema before creating a monitor. Each monitor shows checked_at, listings_seen, new_count, price_changed_count, removed_count, and arrays of new, price_changed (old_price and new_price), and removed listing rows. Optionally filter monitors by portal source key."
+parameters:
+  - name: source
+    type: string
+    required: false
+    default: ""
+    label:
+      en_US: Portal source filter
+    human_description:
+      en_US: Optional portal source key such as rightmove or zoopla. Leave blank for all sample monitors.
+    llm_description: Optional portal source key filter such as rightmove or zoopla. Leave empty to return every sample monitor.
+    placeholder:
+      en_US: rightmove
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 25
+    label:
+      en_US: Rows per bucket
+    human_description:
+      en_US: Maximum rows per new, price_changed, and removed bucket, from 1 to 25.
+    llm_description: Maximum number of rows returned per new, price_changed, and removed bucket for each monitor, from 1 to 25.
+    form: llm
+extra:
+  python:
+    source: tools/get_change_feed_sample.py

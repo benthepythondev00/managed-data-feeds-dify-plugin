@@ -1,0 +1,27 @@
+identity:
+  name: get_monitor_changes
+  author: listingrail
+  label:
+    en_US: Get Monitor Changes
+  description:
+    en_US: "Return the latest daily diff for one monitor: new listings, price changes with old and new price, and removed listings."
+description:
+  human:
+    en_US: Return the most recent daily 06:20 UTC diff report for one of your monitors by monitor_id, including new listings, price_changed rows with old_price and new_price, and removed listings. Requires a Listingrail API key.
+  llm: "Fetch the most recent daily diff report for a Listingrail monitor by monitor_id from list_monitors or create_daily_monitor. Returns last_checked_at and changes with new listings, price_changed rows carrying old_price and new_price, removed rows confirmed over two checks, and counts. Requires an API key; without one the tool returns a clear 401 message."
+parameters:
+  - name: monitor_id
+    type: number
+    required: true
+    min: 1
+    label:
+      en_US: Monitor ID
+    human_description:
+      en_US: Positive monitor ID returned by list_monitors or create_daily_monitor.
+    llm_description: Positive integer monitor ID returned by list_monitors or create_daily_monitor, for example 1.
+    placeholder:
+      en_US: "1"
+    form: llm
+extra:
+  python:
+    source: tools/get_monitor_changes.py

@@ -1,0 +1,33 @@
+identity:
+  author: listingrail
+  name: managed_data_feeds
+  label:
+    en_US: Managed B2B Data Feeds
+  description:
+    en_US: "Live 23-column property listing feed samples across 22 portals in 13 countries, daily 06:20 UTC new, price-changed and removed listing diffs, and recurring daily monitors. Four free sample tools work without a key; an optional Listingrail API key unlocks daily monitors and monitor changes."
+  icon: icon.svg
+  tags:
+    - business
+    - search
+tools:
+  - tools/list_feed_samples.yaml
+  - tools/get_feed_sample.yaml
+  - tools/get_change_feed_sample.yaml
+  - tools/list_feed_sources.yaml
+  - tools/create_daily_monitor.yaml
+  - tools/list_monitors.yaml
+  - tools/get_monitor_changes.yaml
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: Listingrail API key (optional)
+    placeholder:
+      en_US: Paste a re_... key, or leave blank for the free sample tools
+    help:
+      en_US: "Leave blank to use the four free sample tools (12 samples, 24 portals, daily diff samples). A free key from https://listingrail.com/mcp/feeds/#key unlocks create_daily_monitor, list_monitors and get_monitor_changes (250 listings/mo and 1 daily monitor, no card)."
+    url: https://listingrail.com/mcp/feeds/#key
+extra:
+  python:
+    source: provider/managed_data_feeds.py

@@ -1,0 +1,73 @@
+identity:
+  name: get_feed_sample
+  author: listingrail
+  label:
+    en_US: Get Feed Sample Rows
+  description:
+    en_US: Return real normalized listing rows from one of the 12 free 23-column property data feed samples.
+description:
+  human:
+    en_US: Return real normalized property listing rows from one of Listingrail's 12 free 25-row samples, with 23 columns, CSV and JSON download URLs, and the capture date.
+  llm: "Free, no API key needed. Return real normalized property listing rows from one of Listingrail's 12 free 25-listing samples across 22 portals in 13 countries. Every row has the same 23 facts-only columns: id, source, url, title, address, city, region, postal_code, country, lat, lng, price, currency, price_period, beds, rooms, baths, area, area_unit, property_type, listed_at, photo, agent_company. Response also includes capture date, total sample rows, and direct CSV and JSON URLs."
+parameters:
+  - name: source
+    type: select
+    required: true
+    options:
+      - value: zumper
+        label:
+          en_US: Zumper (US, rent)
+      - value: zillow-rentals
+        label:
+          en_US: Zillow Rentals (US, rent)
+      - value: craigslist
+        label:
+          en_US: Craigslist (US, rent)
+      - value: redfin
+        label:
+          en_US: Redfin (US, sale)
+      - value: realtor
+        label:
+          en_US: Realtor.com (US, sale)
+      - value: apartments-com
+        label:
+          en_US: Apartments.com (US, rent)
+      - value: rightmove
+        label:
+          en_US: Rightmove (GB, sale)
+      - value: zoopla
+        label:
+          en_US: Zoopla (GB, rent)
+      - value: idealista
+        label:
+          en_US: Idealista (ES, sale)
+      - value: funda
+        label:
+          en_US: Funda (NL, sale)
+      - value: leboncoin
+        label:
+          en_US: Leboncoin (FR, rent)
+      - value: immobiliare
+        label:
+          en_US: Immobiliare.it (IT, rent)
+    label:
+      en_US: Sample source
+    human_description:
+      en_US: Sample portal key from list_feed_samples, such as rightmove, zillow-rentals, realtor, or idealista.
+    llm_description: Sample portal key from list_feed_samples. One of zumper, zillow-rentals, craigslist, redfin, realtor, apartments-com, rightmove, zoopla, idealista, funda, leboncoin, or immobiliare.
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    default: 5
+    min: 1
+    max: 25
+    label:
+      en_US: Row limit
+    human_description:
+      en_US: Number of sample listing rows to return, from 1 to 25.
+    llm_description: Number of sample listing rows to return, from 1 to 25. Use 5 for a quick look or 25 for the full sample.
+    form: llm
+extra:
+  python:
+    source: tools/get_feed_sample.py
